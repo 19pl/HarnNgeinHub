@@ -11,27 +11,28 @@
 </head>
 <body class="auth-body">
 
-    <!-- ✨ Background -->
+    <!-- พื้นหลังตกแต่ง (Background Blobs) -->
     <div class="auth-bg" aria-hidden="true">
         <div class="auth-blob blob-1"></div>
         <div class="auth-blob blob-2"></div>
     </div>
 
     <div class="auth-container">
-        <!-- Logo / Brand -->
+        <!-- โลโก้และชื่อแบรนด์ (คลิกเพื่อกลับหน้าแรก) -->
         <a href="/" class="auth-brand">
             <span class="auth-logo">💸</span>
             <span class="auth-brand-text">HarnNgeinHub</span>
         </a>
 
-        <!-- Login Card -->
+        <!-- การ์ดฟอร์มเข้าสู่ระบบ -->
         <div class="auth-card">
             <h1 class="auth-title">ยินดีต้อนรับกลับ! 👋</h1>
             <p class="auth-subtitle">เข้าสู่ระบบเพื่อจัดการค่าใช้จ่ายของคุณ</p>
 
-            <!-- Toast / Error message -->
+            <!-- กล่องแจ้งเตือนข้อผิดพลาด (Toast) -->
             <div id="auth-toast" class="auth-toast hidden"></div>
 
+            <!-- ฟอร์มกรอกอีเมลและรหัสผ่าน (จัดการส่งข้อมูลด้วย js/auth.js) -->
             <form id="login-form" class="auth-form" novalidate>
                 <div class="form-group">
                     <label for="email">อีเมล</label>

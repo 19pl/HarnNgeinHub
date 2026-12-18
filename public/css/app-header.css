@@ -1,5 +1,5 @@
 /* ============================
-   🔝 App Header (Logout + User Greeting)
+   🔝 ส่วนหัวของหน้าแอป (คำทักทายผู้ใช้ + ปุ่มออกจากระบบ)
    ============================ */
 
 .header-actions {
@@ -8,6 +8,7 @@
     gap: 10px;
 }
 
+/* ข้อความทักทายชื่อผู้ใช้หรือโหมด Guest */
 .user-greeting {
     font-size: 0.85rem;
     color: var(--primary);
@@ -15,6 +16,7 @@
     white-space: nowrap;
 }
 
+/* ปุ่มออกจากระบบ (เปลี่ยนเป็นสีแดงเมื่อชี้เมาส์) */
 .btn-logout {
     background-color: transparent;
     color: var(--text-color);
@@ -29,6 +31,7 @@
     border-color: #ff5252;
 }
 
+/* Responsive: จัดเรียงคำทักทายขึ้นบรรทัดบนสุดเมื่อเปิดบนจอมือถือ */
 @media (max-width: 600px) {
     header {
         flex-wrap: wrap;

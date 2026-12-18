@@ -1,7 +1,8 @@
 /* ============================
-   🔐 Auth Pages (Login / Register)
+   🔐 หน้าเข้าสู่ระบบและสมัครสมาชิก (Login / Register)
    ============================ */
 
+/* พื้นหลังโทนเข้มแบบไล่เฉดสี จัดกึ่งกลางหน้าจอ */
 .auth-body {
     min-height: 100vh;
     display: flex;
@@ -13,7 +14,7 @@
     position: relative;
 }
 
-/* --- Background Blobs --- */
+/* --- วงกลมแสงเบลอตกแต่งพื้นหลัง (Background Blobs) --- */
 .auth-bg {
     position: fixed;
     inset: 0;
@@ -87,7 +88,7 @@
     letter-spacing: -0.5px;
 }
 
-/* --- Card --- */
+/* --- การ์ดฟอร์มหลัก (Glassmorphism เบลอพื้นหลังโปร่งแสง) --- */
 .auth-card {
     width: 100%;
     background: rgba(30, 30, 30, 0.75);
@@ -119,7 +120,7 @@
     margin-bottom: 24px;
 }
 
-/* --- Toast (Error / Success) --- */
+/* --- กล่องแจ้งเตือนสถานะ (Error / Success Toast) --- */
 .auth-toast {
     padding: 10px 16px;
     border-radius: 10px;
@@ -234,7 +235,7 @@
 
 .google-icon { flex-shrink: 0; }
 
-/* --- Loading Spinner --- */
+/* --- ไอคอนหมุนขณะกำลังโหลด (Loading Spinner) --- */
 .btn-text, .btn-loading { display: inline-flex; align-items: center; gap: 8px; }
 .btn-loading.hidden { display: none; }
 
@@ -291,7 +292,7 @@
     .auth-title { font-size: 1.3rem; }
 }
 
-/* Browser autofill fix for dark theme */
+/* แก้ไขสีพื้นหลัง Autofill ของ Browser ไม่ให้กลืนกับธีมมืด */
 .input-wrapper input:-webkit-autofill,
 .input-wrapper input:-webkit-autofill:hover,
 .input-wrapper input:-webkit-autofill:focus,

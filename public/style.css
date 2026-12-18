@@ -160,7 +160,7 @@ input:-webkit-autofill:active {
     transition: background-color 5000s ease-in-out 0s;
 }
 
-/* Status Banner */
+/* แถบแจ้งเตือนโหมดการใช้งาน (Guest สีส้ม / Member สีเขียว) */
 .status-banner {
     padding: 12px 20px;
     border-radius: 8px;
@@ -187,7 +187,7 @@ input:-webkit-autofill:active {
     display: none;
 }
 
-/* Group History List */
+/* รายการการ์ดประวัติกลุ่มที่บันทึกไว้บนคลาวด์ */
 .user-groups-list {
     display: flex;
     flex-direction: column;

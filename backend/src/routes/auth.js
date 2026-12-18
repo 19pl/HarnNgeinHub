@@ -43,7 +43,7 @@ router.post('/register', async (req, res) => {
         // สร้าง JWT token
         const token = signUserToken(user);
 
-        // ตั้ง cookie
+        // ตั้งค่า cookie แบบ httpOnly เพื่อป้องกัน JS ฝั่ง client อ่าน token (กัน XSS)
         res.cookie('userToken', token, {
             httpOnly: true,
             sameSite: 'lax',
@@ -117,6 +117,7 @@ router.post('/login', async (req, res) => {
 // ============================
 // POST /api/auth/logout
 router.post('/logout', (req, res) => {
+    // ลบ cookie userToken ออกจากเบราว์เซอร์
     res.clearCookie('userToken');
     res.json({ ok: true });
 });
@@ -127,6 +128,7 @@ router.post('/logout', (req, res) => {
 // GET /api/auth/me
 router.get('/me', async (req, res) => {
     try {
+        // อ่าน token จาก cookie หรือ Authorization header
         const token = req.cookies?.userToken ||
             (req.headers.authorization || '').replace(/^Bearer\s+/, '');
 
@@ -134,6 +136,7 @@ router.get('/me', async (req, res) => {
             return res.json({ loggedIn: false });
         }
 
+        // ตรวจสอบความถูกต้องของ JWT แล้วดึงข้อมูลผู้ใช้จากฐานข้อมูล
         const jwt = require('jsonwebtoken');
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const user = await User.findById(decoded.sub);
@@ -147,6 +150,7 @@ router.get('/me', async (req, res) => {
             user: user.toJSON(),
         });
     } catch (err) {
+        // ถ้า token หมดอายุหรือปลอมแปลง ให้ตอบว่าไม่ได้ล็อกอิน
         res.json({ loggedIn: false });
     }
 });

@@ -1,5 +1,5 @@
 /* ============================
-   🏠 Landing Page Styles (Clean Light Theme)
+   🏠 สไตล์หน้าแรก Landing Page (ธีมสว่าง Clean Light Theme)
    ============================ */
 
 /* --- Body --- */
@@ -12,7 +12,7 @@
     font-family: 'Prompt', 'Poppins', sans-serif;
 }
 
-/* --- Navigation --- */
+/* --- แถบเมนูนำทางด้านบน (Sticky อยู่บนสุดเวลาเลื่อนหน้าจอ) --- */
 .landing-nav {
     position: sticky;
     top: 0;
@@ -77,7 +77,7 @@
     background-color: #45a049;
 }
 
-/* --- Hero Section --- */
+/* --- ส่วนหัวข้อหลักและปุ่มเชิญชวน (Hero Section) --- */
 .landing-hero {
     display: flex;
     align-items: center;
@@ -194,7 +194,7 @@
     background: #ddd;
 }
 
-/* --- Features Section --- */
+/* --- ส่วนแสดงจุดเด่นของระบบแบบ Grid (Features Section) --- */
 .features-section {
     max-width: 1100px;
     margin: 0 auto;
@@ -233,7 +233,7 @@
 .feature-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #333; }
 .feature-card p  { font-size: 0.95rem; color: #666; line-height: 1.5; }
 
-/* --- Steps Section --- */
+/* --- ส่วนแสดงขั้นตอนการใช้งาน 3 ขั้นตอน (Steps Section) --- */
 .steps-section {
     max-width: 900px;
     margin: 0 auto;
@@ -281,7 +281,7 @@
     flex-shrink: 0;
 }
 
-/* --- CTA Section --- */
+/* --- ส่วนกระตุ้นให้สมัคร/ใช้งาน (CTA Section) --- */
 .cta-section {
     text-align: center;
     padding: 80px 32px;
@@ -301,7 +301,7 @@
     background: #ffffff;
 }
 
-/* --- Responsive --- */
+/* --- ปรับขนาดและการจัดวางให้รองรับหน้าจอมือถือ/แท็บเล็ต (Responsive) --- */
 @media (max-width: 768px) {
     .landing-hero {
         padding: 40px 20px;

@@ -6,7 +6,7 @@ const rateLimit = require('express-rate-limit');
 const cookieParser = require('cookie-parser');
 const connectDB = require('./src/config/database');
 
-// Only load dotenv locally. Vercel manages environment variables in its dashboard.
+// โหลดค่าจากไฟล์ .env เฉพาะตอนรันในเครื่อง (Production บน Vercel จะตั้งค่าผ่าน Dashboard)
 if (process.env.NODE_ENV !== 'production') {
     require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 }
@@ -14,13 +14,14 @@ if (process.env.NODE_ENV !== 'production') {
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Initialize Database connection globally so Vercel can reuse it on warm starts
+// เชื่อมต่อฐานข้อมูล MongoDB ทันทีที่เริ่มแอป เพื่อให้ Serverless Function นำ connection มาใช้ซ้ำได้
 connectDB();
 
 // ============================
-// 🛡️ Security Middleware
+// 🛡️ Security Middleware (ตั้งค่าความปลอดภัย)
 // ============================
 
+// ตั้งค่า HTTP Security Headers และ Content Security Policy (CSP) จำกัดแหล่งที่มาของสคริปต์/ฟอนต์/รูปภาพ
 app.use(helmet({
     contentSecurityPolicy: {
         directives: {
@@ -34,6 +35,7 @@ app.use(helmet({
     },
 }));
 
+// ตั้งค่า CORS: Production ไม่อนุญาตให้เว็บอื่นยิง API ข้ามโดเมน, Local อนุญาตเฉพาะ localhost
 app.use(cors({
     origin: process.env.NODE_ENV === 'production'
         ? false // Same-origin only in production
@@ -41,7 +43,7 @@ app.use(cors({
     credentials: true,
 }));
 
-// Rate Limiter: Global
+// จำกัดจำนวน Request รวมทั้งหมด (100 ครั้ง / 15 นาที) ป้องกันการยิงถล่มเซิร์ฟเวอร์
 const globalLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 100,
@@ -51,7 +53,7 @@ const globalLimiter = rateLimit({
 });
 app.use(globalLimiter);
 
-// Rate Limiter: Write operations
+// จำกัดจำนวน Request สำหรับการเขียน/แก้ไขข้อมูล (20 ครั้ง / 15 นาที)
 const writeLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 20,
@@ -60,7 +62,7 @@ const writeLimiter = rateLimit({
     message: { error: 'Too many write requests, please slow down.' },
 });
 
-// Rate Limiter: Auth operations (stricter)
+// จำกัดจำนวน Request สำหรับการล็อกอิน/สมัครสมาชิก (10 ครั้ง / 15 นาที) ป้องกัน Brute-force
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 10,
@@ -70,27 +72,29 @@ const authLimiter = rateLimit({
 });
 
 // ============================
-// General Middleware
+// General Middleware (ตัวกลางจัดการข้อมูลทั่วไป)
 // ============================
 
-app.use(cookieParser());
-app.use(express.json({ limit: '10kb' }));
+app.use(cookieParser()); // อ่าน Cookie จาก Request (ใช้สำหรับอ่าน JWT token)
+app.use(express.json({ limit: '10kb' })); // แปลง JSON body และจำกัดขนาดไม่เกิน 10kb ป้องกัน Payload ใหญ่เกิน
 
 // ============================
-// API Routes
+// API Routes (เส้นทาง API)
 // ============================
 
-// Auth routes (register, login, logout, me)
+// เส้นทางจัดการบัญชีผู้ใช้ (register, login, logout, me) พร้อมตัวจำกัดอัตราการยิง
 app.use('/api/auth/register', authLimiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth', require('./src/routes/auth'));
 
+// กำหนด Rate Limiter สำหรับการสร้าง/แก้ไขกลุ่มและค่าใช้จ่าย
 app.use('/api/groups', writeLimiter);
 app.use('/api/expenses', writeLimiter);
 
+// เส้นทาง API หลักของแอป (กลุ่มและรายการค่าใช้จ่าย)
 app.use('/api', require('./src/routes/api'));
 
-// 404 handler for unmatched /api/* routes
+// จัดการกรณีเรียก API endpoint ที่ไม่มีอยู่จริง -> ส่ง 404
 app.use('/api/*', (req, res) => {
     res.status(404).json({ error: 'API endpoint not found' });
 });
@@ -99,7 +103,7 @@ app.use('/api/*', (req, res) => {
 // Static Frontend & Server Setup
 // ============================
 
-// If VERCEL env is NOT present, run as a standard local Node server
+// ถ้ารันในเครื่อง (ไม่ใช่บน Vercel) ให้ Express เสิร์ฟไฟล์หน้าบ้าน (public/) และเปิดพอร์ตฟังคำขอ
 if (!process.env.VERCEL) {
     // 🏠 LOCAL DEVELOPMENT
     app.use(express.static(path.join(__dirname, '../public')));
@@ -115,5 +119,5 @@ if (!process.env.VERCEL) {
 }
 
 // ☁️ VERCEL DEPLOYMENT
-// Export the Express app so Vercel's Serverless Functions can consume it
+// Export ตัว app ออกไปให้ Vercel Serverless Functions เรียกใช้งาน
 module.exports = app;
