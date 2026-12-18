@@ -1,0 +1,330 @@
+/* ============================
+   🏠 สไตล์หน้าแรก Landing Page (ธีมสว่าง Clean Light Theme)
+   ============================ */
+
+/* --- Body --- */
+.landing-body {
+    min-height: 100vh;
+    background-color: #f4f7f6; /* Matching style.css --bg-color */
+    color: #333333; /* Matching style.css --text-color */
+    overflow-x: hidden;
+    position: relative;
+    font-family: 'Prompt', 'Poppins', sans-serif;
+}
+
+/* --- แถบเมนูนำทางด้านบน (Sticky อยู่บนสุดเวลาเลื่อนหน้าจอ) --- */
+.landing-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.nav-logo { font-size: 1.6rem; }
+.nav-title { font-size: 1.2rem; font-weight: 700; color: #4CAF50; letter-spacing: -0.5px; }
+
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+
+.nav-btn {
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.nav-btn-ghost {
+    color: #555;
+    border: 1px solid #ccc;
+    background: transparent;
+}
+.nav-btn-ghost:hover {
+    color: #333;
+    border-color: #999;
+    background: #f9f9f9;
+}
+
+.nav-btn-primary {
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+}
+.nav-btn-primary:hover {
+    background-color: #45a049;
+}
+
+.nav-btn-app {
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+}
+.nav-btn-app:hover {
+    background-color: #45a049;
+}
+
+/* --- ส่วนหัวข้อหลักและปุ่มเชิญชวน (Hero Section) --- */
+.landing-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 32px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content { flex: 1; }
+
+.hero-badge {
+    display: inline-block;
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    color: #2e7d32;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.text-primary {
+    color: #4CAF50;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+    justify-content: center;
+}
+
+.hero-btn {
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    display: inline-block;
+}
+
+.hero-btn-primary {
+    background-color: #4CAF50;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+}
+.hero-btn-primary:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+}
+
+.hero-btn-ghost {
+    border: 1px solid #ccc;
+    color: #555;
+    background: #fff;
+}
+.hero-btn-ghost:hover {
+    border-color: #999;
+    color: #333;
+    background: #f0f0f0;
+}
+
+/* Stats */
+.hero-stats {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat { text-align: center; }
+.stat-number {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+.stat-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 2px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 36px;
+    background: #ddd;
+}
+
+/* --- ส่วนแสดงจุดเด่นของระบบแบบ Grid (Features Section) --- */
+.features-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 32px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: #333;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.feature-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #333; }
+.feature-card p  { font-size: 0.95rem; color: #666; line-height: 1.5; }
+
+/* --- ส่วนแสดงขั้นตอนการใช้งาน 3 ขั้นตอน (Steps Section) --- */
+.steps-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+}
+
+.steps-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.step-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+.step-card h3 { font-size: 1rem; margin-bottom: 8px; color: #333; }
+.step-card p  { font-size: 0.9rem; color: #666; line-height: 1.5; }
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #4CAF50;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.step-connector {
+    font-size: 1.5rem;
+    color: #ccc;
+    flex-shrink: 0;
+}
+
+/* --- ส่วนกระตุ้นให้สมัคร/ใช้งาน (CTA Section) --- */
+.cta-section {
+    text-align: center;
+    padding: 80px 32px;
+    background: #ffffff;
+    border-top: 1px solid #e0e0e0;
+}
+.cta-section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; color: #333; }
+.cta-section p  { font-size: 1rem; color: #666; margin-bottom: 32px; }
+
+/* --- Footer --- */
+.landing-footer {
+    text-align: center;
+    padding: 32px;
+    color: #888;
+    font-size: 0.85rem;
+    border-top: 1px solid #e0e0e0;
+    background: #ffffff;
+}
+
+/* --- ปรับขนาดและการจัดวางให้รองรับหน้าจอมือถือ/แท็บเล็ต (Responsive) --- */
+@media (max-width: 768px) {
+    .landing-hero {
+        padding: 40px 20px;
+    }
+
+    .hero-title { font-size: 2rem; }
+    .hero-subtitle { font-size: 0.95rem; }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .landing-nav { padding: 12px 16px; }
+    .nav-title { font-size: 1rem; }
+
+    .step-connector { display: none; }
+    .steps-grid { flex-direction: column; }
+
+    .features-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 1.7rem; }
+}
